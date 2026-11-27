@@ -36,33 +36,31 @@ fetch("https://dummyjson.com/products/category-list")
         console.log("El error es: " + error);
     });
 
-    // punto 10 (Pato)
+    
 
-    // texto resultados de busqueda para : elTerminoPuestoEnElBuscador
-    // leer el termino de la URL
+    
 
-    const querystring = location.search; // retorna la info en formato de cadena de texto
-    const parametros = new URLSearchParams(querystring); // el objeto URLSearchParams define metodos utiles para trabajar con los paramteros de una URL
-    const terminoBuscado = parametros.get("busqueda"); // el metodo .get() permite obtener el valor de una clave dentro de la query string.
+    const querystring = location.search; 
+    const parametros = new URLSearchParams(querystring);
+    const terminoBuscado = parametros.get("busqueda");
 
 
     let resultadosDeBusqueda = document.querySelector('.resultadosDeBusqueda');
     
     resultadosDeBusqueda.innerText = `Resultados de busqueda para: "${terminoBuscado}" `;
 
-    // la lista de resultados que coincidan con el termino buscado
 
     let listaResultados = document.querySelector(".productosrandom");
     let mensajeSinResultados = document.querySelector(".sinResultados");
 
     fetch(`https://dummyjson.com/products/search?q=${terminoBuscado}`)
-        .then (function(response) { //convierte la response a objeto con .json()
+        .then (function(response) {
             return response.json();
         })
-        .then(function(data){ //recibe la info decodificada del metodo then() anterior. por convencion el nombre es 'data'
+        .then(function(data){
             let productos = data.products;
 
-            // si no hay resultados, avisar y cortar
+            
 
             if (productos.length == 0) {
                 mensajeSinResultados.innerText = `No hay resultados para el termino: "${terminoBuscado}" `;
@@ -86,6 +84,6 @@ fetch("https://dummyjson.com/products/category-list")
 
             listaResultados.innerHTML = html;
         })
-        .catch(function(error){  // atrapa errores en cualquiera de las instancias del fetch()
+        .catch(function(error){ 
             console.log('El error es ' + error)
         })
